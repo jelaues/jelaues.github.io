@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>jelaues</title>
     <meta
       name="description"
-      content="Zifeng Liu is a product designer who previously designed at Bybit, OneKey, and OKX Wallet. Currently living between Guangzhou and Changsha."
+      content="I'm a product designer exploring AI interfaces and tools, previously at Bybit, OneKey, and OKX Wallet. Living between Guangzhou and Changsha."
     />
-    <meta name="theme-color" content="#002FA6" />
+    <meta name="theme-color" content="#FDFDFC" />
     <link
       rel="icon"
       type="image/svg+xml"
@@ -17,72 +17,239 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("jelaues-theme");
+          if (saved === "klein" || saved === "light") {
+            document.documentElement.dataset.theme = saved;
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) {
+              meta.setAttribute("content", saved === "klein" ? "#002FA6" : "#FDFDFC");
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
     <main class="page">
-      <section class="editorial-column" aria-label="Introduction">
-        <header class="identity-header">
-          <h1 class="handle">zifeng liu</h1>
-          <p class="updated-date">Updated Nov 28, 2026</p>
+      <section class="editorial-section" aria-label="Introduction">
+        <header class="top-header">
+          <div class="identity-header">
+            <h1 class="handle">zifeng liu</h1>
+            <p class="updated-date">Updated Nov 28, 2026</p>
+          </div>
+
+          <button
+            type="button"
+            class="theme-toggle"
+            id="theme-toggle"
+            aria-label="Switch to Klein Blue theme"
+            aria-pressed="false"
+            title="Switch theme"
+          ></button>
         </header>
 
         <div class="bio-paragraphs">
           <p class="bio-text">
-            I am a product designer who previously designed at Bybit, OneKey, and OKX Wallet.
-            Currently living between Guangzhou and Changsha.
+            I'm a product designer exploring AI interfaces and tools, previously at Bybit, OneKey,
+            and OKX Wallet. Living between Guangzhou and Changsha.
           </p>
 
           <!-- Replace href="#" with real URLs whenever ready -->
           <p class="bio-links">
-            You can get to know me through my
-            <a class="inline-link" href="#" data-placeholder="true">reading list</a>
+            You can get to know me through
+            <a class="inline-link" href="#" data-placeholder="true">my CV</a>
             and
-            <a class="inline-link" href="#" data-placeholder="true">CV</a>.
+            <a class="inline-link" href="#" data-placeholder="true">my Library</a>.
           </p>
         </div>
       </section>
 
       <section class="projects-grid" aria-label="Featured work">
         <article id="ai-research" class="project-card">
-          <div class="project-box">
-            <img
-              class="project-image project-image--butterfly"
-              src="./assets/white-butterfly.png"
-              alt="White halftone butterfly illustration for AI Research"
-              width="161"
-              height="161"
-              decoding="async"
-            />
-          </div>
-          <h2 class="project-label">AI Research</h2>
+          <a class="project-card-link" href="#" data-placeholder="true">
+            <div class="project-box">
+              <div class="project-artwork project-artwork--butterfly" aria-hidden="true">
+                <img
+                  class="project-image project-image--light"
+                  src="./assets/specimen-ai-butterfly.png"
+                  alt=""
+                  width="146"
+                  height="146"
+                  loading="eager"
+                  decoding="async"
+                />
+                <img
+                  class="project-image project-image--klein"
+                  src="./assets/white-butterfly.png"
+                  alt=""
+                  width="146"
+                  height="146"
+                  loading="eager"
+                  decoding="async"
+                />
+              </div>
+            </div>
+
+            <div class="project-caption">
+              <div class="project-title-row">
+                <h2 class="project-title">AI Research</h2>
+                <svg
+                  class="project-arrow"
+                  viewBox="0 0 24 24"
+                  width="14"
+                  height="14"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 7h10v10" />
+                  <path d="M7 17 17 7" />
+                </svg>
+              </div>
+              <p class="project-subtitle">S&amp;P 500 Engine &amp; Experimental Art</p>
+            </div>
+          </a>
         </article>
 
         <article id="crypto-projects" class="project-card">
-          <div class="project-box">
-            <img
-              class="project-image project-image--nintendo"
-              src="./assets/white-matrix-nintendo.png"
-              alt="White dot-matrix handheld console illustration for Crypto Projects"
-              width="144"
-              height="144"
-              decoding="async"
-            />
-          </div>
-          <h2 class="project-label">Crypto Projects</h2>
+          <a class="project-card-link" href="#" data-placeholder="true">
+            <div class="project-box">
+              <div class="project-artwork project-artwork--nintendo" aria-hidden="true">
+                <img
+                  class="project-image project-image--light"
+                  src="./assets/matrix-nintendo.png"
+                  alt=""
+                  width="136"
+                  height="136"
+                  loading="eager"
+                  decoding="async"
+                />
+                <img
+                  class="project-image project-image--klein"
+                  src="./assets/white-matrix-nintendo.png"
+                  alt=""
+                  width="136"
+                  height="136"
+                  loading="eager"
+                  decoding="async"
+                />
+              </div>
+            </div>
+
+            <div class="project-caption">
+              <div class="project-title-row">
+                <h2 class="project-title">Crypto Projects</h2>
+                <svg
+                  class="project-arrow"
+                  viewBox="0 0 24 24"
+                  width="14"
+                  height="14"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 7h10v10" />
+                  <path d="M7 17 17 7" />
+                </svg>
+              </div>
+              <p class="project-subtitle">Case studies at Bybit, OneKey, OKX Wallet</p>
+            </div>
+          </a>
         </article>
       </section>
     </main>
 
     <script>
-      document.querySelectorAll('a[data-placeholder="true"]').forEach((link) => {
-        link.addEventListener("click", (event) => {
-          event.preventDefault();
+      (function () {
+        var root = document.documentElement;
+        var toggleBtn = document.getElementById("theme-toggle");
+        var themeMeta = document.querySelector('meta[name="theme-color"]');
+
+        function syncButtonState(theme) {
+          var isKlein = theme === "klein";
+          if (toggleBtn) {
+            toggleBtn.setAttribute("aria-pressed", String(isKlein));
+            toggleBtn.setAttribute(
+              "aria-label",
+              isKlein ? "Switch to Light theme" : "Switch to Klein Blue theme"
+            );
+          }
+          if (themeMeta) {
+            themeMeta.setAttribute("content", isKlein ? "#002FA6" : "#FDFDFC");
+          }
+        }
+
+        function applyTheme(theme) {
+          root.dataset.theme = theme;
+          syncButtonState(theme);
+          try {
+            localStorage.setItem("jelaues-theme", theme);
+          } catch (e) {}
+        }
+
+        syncButtonState(root.dataset.theme || "light");
+
+        if (toggleBtn) {
+          toggleBtn.addEventListener("click", function () {
+            var nextTheme = root.dataset.theme === "klein" ? "light" : "klein";
+            var reducedMotion =
+              window.matchMedia &&
+              window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+            if (!document.startViewTransition || reducedMotion) {
+              applyTheme(nextTheme);
+              return;
+            }
+
+            var rect = toggleBtn.getBoundingClientRect();
+            var x = rect.left + rect.width / 2;
+            var y = rect.top + rect.height / 2;
+            var maxRadius = Math.hypot(
+              Math.max(x, window.innerWidth - x),
+              Math.max(y, window.innerHeight - y)
+            );
+
+            var transition = document.startViewTransition(function () {
+              applyTheme(nextTheme);
+            });
+
+            transition.ready.then(function () {
+              root.animate(
+                {
+                  clipPath: [
+                    "circle(0px at " + x + "px " + y + "px)",
+                    "circle(" + maxRadius + "px at " + x + "px " + y + "px)"
+                  ]
+                },
+                {
+                  duration: 520,
+                  easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+                  pseudoElement: "::view-transition-new(root)"
+                }
+              );
+            });
+          });
+        }
+
+        document.querySelectorAll('a[data-placeholder="true"]').forEach(function (link) {
+          link.addEventListener("click", function (event) {
+            event.preventDefault();
+          });
         });
-      });
+      })();
     </script>
   </body>
 </html>
