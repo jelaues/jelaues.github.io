@@ -20,20 +20,6 @@
       href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <script>
-      (function () {
-        try {
-          var saved = localStorage.getItem("jelaues-theme");
-          if (saved === "klein" || saved === "light") {
-            document.documentElement.dataset.theme = saved;
-            var meta = document.querySelector('meta[name="theme-color"]');
-            if (meta) {
-              meta.setAttribute("content", saved === "klein" ? "#002FA6" : "#FDFDFC");
-            }
-          }
-        } catch (e) {}
-      })();
-    </script>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
@@ -44,15 +30,6 @@
             <h1 class="handle">zifeng liu</h1>
             <p class="updated-date">Updated Nov 28, 2026</p>
           </div>
-
-          <button
-            type="button"
-            class="theme-toggle"
-            id="theme-toggle"
-            aria-label="Switch to Klein Blue theme"
-            aria-pressed="false"
-            title="Switch theme"
-          ></button>
         </header>
 
         <div class="bio-paragraphs">
@@ -63,10 +40,10 @@
 
           <!-- Replace href="#" with real URLs whenever ready -->
           <p class="bio-links">
-            You can get to know me through
-            <a class="inline-link" href="#" data-placeholder="true">my CV</a>
-            and
-            <a class="inline-link" href="#" data-placeholder="true">my Library</a>.
+            You can get to know me through my
+            <a class="inline-link" href="#" data-placeholder="true">CV</a>
+            and my
+            <a class="inline-link" href="#" data-placeholder="true">Library</a>.
           </p>
         </div>
       </section>
@@ -174,76 +151,6 @@
 
     <script>
       (function () {
-        var root = document.documentElement;
-        var toggleBtn = document.getElementById("theme-toggle");
-        var themeMeta = document.querySelector('meta[name="theme-color"]');
-
-        function syncButtonState(theme) {
-          var isKlein = theme === "klein";
-          if (toggleBtn) {
-            toggleBtn.setAttribute("aria-pressed", String(isKlein));
-            toggleBtn.setAttribute(
-              "aria-label",
-              isKlein ? "Switch to Light theme" : "Switch to Klein Blue theme"
-            );
-          }
-          if (themeMeta) {
-            themeMeta.setAttribute("content", isKlein ? "#002FA6" : "#FDFDFC");
-          }
-        }
-
-        function applyTheme(theme) {
-          root.dataset.theme = theme;
-          syncButtonState(theme);
-          try {
-            localStorage.setItem("jelaues-theme", theme);
-          } catch (e) {}
-        }
-
-        syncButtonState(root.dataset.theme || "light");
-
-        if (toggleBtn) {
-          toggleBtn.addEventListener("click", function () {
-            var nextTheme = root.dataset.theme === "klein" ? "light" : "klein";
-            var reducedMotion =
-              window.matchMedia &&
-              window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-            if (!document.startViewTransition || reducedMotion) {
-              applyTheme(nextTheme);
-              return;
-            }
-
-            var rect = toggleBtn.getBoundingClientRect();
-            var x = rect.left + rect.width / 2;
-            var y = rect.top + rect.height / 2;
-            var maxRadius = Math.hypot(
-              Math.max(x, window.innerWidth - x),
-              Math.max(y, window.innerHeight - y)
-            );
-
-            var transition = document.startViewTransition(function () {
-              applyTheme(nextTheme);
-            });
-
-            transition.ready.then(function () {
-              root.animate(
-                {
-                  clipPath: [
-                    "circle(0px at " + x + "px " + y + "px)",
-                    "circle(" + maxRadius + "px at " + x + "px " + y + "px)"
-                  ]
-                },
-                {
-                  duration: 520,
-                  easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-                  pseudoElement: "::view-transition-new(root)"
-                }
-              );
-            });
-          });
-        }
-
         document.querySelectorAll('a[data-placeholder="true"]').forEach(function (link) {
           link.addEventListener("click", function (event) {
             event.preventDefault();
@@ -251,5 +158,6 @@
         });
       })();
     </script>
+    <script src="./card-matrix.js" defer></script>
   </body>
 </html>
