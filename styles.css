@@ -75,7 +75,7 @@ body {
   max-width: 1442px;
   min-height: 100svh;
   margin: 0 auto;
-  padding: 96px 84px 87px;
+  padding: 84px 84px 86px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -177,6 +177,7 @@ body {
 
 .bio-text {
   margin: 0;
+  max-width: 420px;
   color: var(--text-body);
   font-size: 15px;
   font-weight: 400;
